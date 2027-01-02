@@ -48,6 +48,7 @@ pub mod rpc;
 pub mod settings_webdav;
 pub mod shell_env;
 pub(crate) mod singleflight;
+pub mod ssh_keys;
 pub mod svn;
 pub mod swarm_machines;
 mod swiftlint;

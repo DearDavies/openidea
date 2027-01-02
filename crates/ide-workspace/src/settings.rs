@@ -88,9 +88,10 @@ const USER_ONLY: &[&[&str]] = &[
     &["debugger", "allowExternalLinks"],
     &["debugger", "builtInServerEnabled"],
     &["general", "blockBackgroundRequests"],
-    // Which dev containers may use this computer's Git logins.
+    // Which dev containers may use this computer's Git logins and SSH keys.
     &["vcs", "git", "shareWithContainers"],
     &["vcs", "git", "containerLogins"],
+    &["vcs", "git", "containerKeys"],
     &["agentSecurity", "allowedCommands"],
     &["agents", "defaults"],
     &["agents", "customModels"],

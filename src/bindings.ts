@@ -3663,6 +3663,8 @@ export const commands = {
 	springRouteSources: () => typedError<RouteSource[], IdeError>(__TAURI_INVOKE("spring_route_sources")),
 	/**  Answers an `IdeEvent::Askpass` prompt (`None`: cancelled); every window drops it. */
 	sshAskpassAnswer: (id: number, answer: string | null, remember: boolean) => __TAURI_INVOKE<void>("ssh_askpass_answer", { id, answer, remember }),
+	/**  The same for the keys of the SSH agent. */
+	sshKeysSet: (project: string, allow: boolean | null) => typedError<null, IdeError>(__TAURI_INVOKE("ssh_keys_set", { project, allow })),
 	/**  `Some` means legacy credentials remain in plaintext on this host. */
 	sshLegacyPasswords: (action: LegacyPasswordAction) => typedError<string | null, IdeError>(__TAURI_INVOKE("ssh_legacy_passwords", { action })),
 	/**  Whether connecting with configuration `id` needs a password first. */
@@ -14941,10 +14943,12 @@ export type GitSettings = {
 	 *  the system git reads correctly) instead of in process.
 	 */
 	cliStatus?: boolean,
-	/**  Dev containers may ask this computer for Git logins, name and email. The desktop's own setting. */
+	/**  Dev containers may ask this computer for Git logins, SSH keys, name and email. The desktop's own setting. */
 	shareWithContainers?: boolean,
 	/**  Project folder → whether its dev container may use this computer's Git logins, as the user answered. */
 	containerLogins?: { [key in string]: boolean },
+	/**  The same for the keys of this computer's SSH agent. */
+	containerKeys?: { [key in string]: boolean },
 };
 
 export type GitSigningConfig = {
